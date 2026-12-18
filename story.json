@@ -1,13 +1,155 @@
 {
-  "title": "What happens when you drink a glass of water",
-  "voice": "en-US-AndrewNeural",
-  "captions": true,
-  "sfx": true,
-  "lines": [
-    { "text": "This is what happens when you drink a glass of water.", "move": "macroPush", "on": "glass" },
-    { "text": "You swallow, and muscles in your throat push the water down to your stomach.", "move": "pullBack", "on": "drinker", "sfx": [{ "type": "clink", "at": 0.92 }] },
-    { "text": "It lands there within a few seconds.", "move": "whip", "on": "stomach", "sfx": [{ "type": "pour", "at": 0.25 }] },
-    { "text": "Then it moves into your small intestine, where most of it passes into your blood.", "move": "flip", "on": "gut" },
-    { "text": "Within minutes, that water is travelling around your whole body.", "move": "orbit", "on": "vessel" }
+  "title": "Aksirishni bo'g'ib qolishning xavfi",
+  "duration": 45,
+  "fps": 60,
+  "resolution": { "width": 1920, "height": 1080 },
+  "voice": {
+    "language": "uz",
+    "speed": 1.0,
+    "pitch": 1.0
+  },
+  "scenes": [
+    {
+      "id": "scene_1",
+      "name": "Boshlanish",
+      "start": 0,
+      "end": 8,
+      "narration": "Aksirishni ataylab bo'g'ib qolsangiz, tanangiz ichida kuchli bosim hosil bo'ladi.",
+      "camera": {
+        "start": { "position": [0, 1.6, 3], "target": [0, 1.6, 0] },
+        "end": { "position": [0, 1.55, 0.8], "target": [0, 1.55, 0] },
+        "interpolation": "easeInOutCubic"
+      },
+      "anatomy": {
+        "skinOpacity": 1.0,
+        "xray": false
+      },
+      "actions": [
+        {
+          "time": 0.5,
+          "type": "pose",
+          "target": "manA",
+          "pose": "sneeze_hold",
+          "duration": 0.5
+        },
+        {
+          "time": 1.0,
+          "type": "expression",
+          "target": "manA",
+          "expression": "strain",
+          "intensity": 0.8
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "name": "Rentgen ko'rinish",
+      "start": 8,
+      "end": 20,
+      "narration": "O'pkadan soatiga 160 km tezlikda chiqayotgan havo oqimi tashqariga chiqa olmay, orqaga uriladi.",
+      "camera": {
+        "start": { "position": [0, 1.55, 0.8], "target": [0, 1.55, 0] },
+        "end": { "position": [0.5, 1.5, 0.5], "target": [0, 1.5, 0] },
+        "interpolation": "linear"
+      },
+      "anatomy": {
+        "skinOpacity": 0.15,
+        "xray": true,
+        "highlight": {
+          "organs": ["lungs", "trachea", "sinuses"],
+          "color": "#00d4ff",
+          "pulseSpeed": 2.0
+        }
+      },
+      "effects": [
+        {
+          "type": "particle_flow",
+          "source": "lungs",
+          "target": "throat",
+          "speed": 160,
+          "color": "#00d4ff",
+          "density": 0.8,
+          "direction": "backward"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "name": "Sekinlashtirilgan zarba",
+      "start": 20,
+      "end": 33,
+      "narration": "Yuqori bosim o'rta quloq kanali orqali quloq pardasiga kuchli zarba beradi.",
+      "camera": {
+        "start": { "position": [0.5, 1.5, 0.5], "target": [0, 1.5, 0] },
+        "end": { "position": [-0.5, 1.6, 0.5], "target": [0, 1.55, 0] },
+        "interpolation": "easeInOutQuad",
+        "orbit": {
+          "center": [0, 1.55, 0],
+          "radius": 0.8,
+          "speed": 0.5,
+          "axis": "y"
+        }
+      },
+      "anatomy": {
+        "skinOpacity": 0.15,
+        "xray": true,
+        "highlight": {
+          "organs": ["eardrum", "eustachian_tube", "throat_walls"],
+          "color": "#ff1e56",
+          "pulseSpeed": 3.0
+        }
+      },
+      "effects": [
+        {
+          "type": "shockwave",
+          "origin": "eustachian_tube",
+          "target": "eardrum",
+          "intensity": 1.0,
+          "color": "#ff1e56",
+          "duration": 2.0
+        },
+        {
+          "type": "slow_motion",
+          "factor": 0.25,
+          "start": 20,
+          "end": 33
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "name": "Xulosa",
+      "start": 33,
+      "end": 45,
+      "narration": "Nadir hollarda bu bosim quloq pardasini yirtib, qon tomirlarini uzib qo'yishi mumkin.",
+      "camera": {
+        "start": { "position": [-0.5, 1.6, 0.5], "target": [0, 1.55, 0] },
+        "end": { "position": [0, 1.6, 4], "target": [0, 1.6, 0] },
+        "interpolation": "easeOutCubic"
+      },
+      "anatomy": {
+        "skinOpacity": 0.3,
+        "xray": true,
+        "highlight": {
+          "organs": ["eardrum", "throat_blood_vessels"],
+          "color": "#ff1e56",
+          "pulseSpeed": 1.5
+        }
+      },
+      "effects": [
+        {
+          "type": "damage_visual",
+          "target": "eardrum",
+          "type": "tear",
+          "intensity": 0.9
+        },
+        {
+          "type": "damage_visual",
+          "target": "throat_blood_vessels",
+          "type": "rupture",
+          "intensity": 0.7
+        }
+      ]
+    }
   ]
 }
