@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>film</title><link rel="icon" href="data:,">
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("./node_modules/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2") format("woff2"); }
+html, body { margin: 0; background: #000; } #stage { display: block; }
+</style>
+</head><body>
+<canvas id="stage"></canvas>
+<script type="module">
+// ?t=2.5&n=8 shows one frame; ?play=1 plays a rough live preview; render.mjs drives it with ?render=1
+const q = new URLSearchParams(location.search);
+try {
+  const film = await import('./' + (q.get('film') || 'film.js')); await film.ready; window.__ready = true;
+  if (q.has('play')) { const t0 = performance.now(); const tick = () => { window.renderAt(((performance.now() - t0) / 1000) % window.total, 1); requestAnimationFrame(tick); }; tick(); }
+  else if (!q.has('render')) window.renderAt(parseFloat(q.get('t') || '1'), parseInt(q.get('n') || '4'));
+} catch (e) { window.__error = String(e && e.stack || e); console.error('FILM ERROR: ' + window.__error); document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f88;white-space:pre-wrap;padding:20px">' + window.__error + '</pre>'); }
+</script>
+</body></html>

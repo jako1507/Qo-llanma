@@ -1,0 +1,13 @@
+{
+  "title": "What happens when you drink a glass of water",
+  "voice": "en-US-AndrewNeural",
+  "captions": true,
+  "sfx": true,
+  "lines": [
+    { "text": "This is what happens when you drink a glass of water.", "move": "macroPush", "on": "glass" },
+    { "text": "You swallow, and muscles in your throat push the water down to your stomach.", "move": "pullBack", "on": "drinker", "sfx": [{ "type": "clink", "at": 0.92 }] },
+    { "text": "It lands there within a few seconds.", "move": "whip", "on": "stomach", "sfx": [{ "type": "pour", "at": 0.25 }] },
+    { "text": "Then it moves into your small intestine, where most of it passes into your blood.", "move": "flip", "on": "gut" },
+    { "text": "Within minutes, that water is travelling around your whole body.", "move": "orbit", "on": "vessel" }
+  ]
+}

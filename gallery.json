@@ -1,0 +1,9 @@
+{ "title": "model gallery", "captions": false, "lines": [
+  { "text": "skin block closed and open one two three four five six", "shots": [{ "move": "slowPush", "on": "skin" }, { "move": "reveal", "on": "skin" }] },
+  { "text": "joint with a gas bubble one two three four five", "move": "flip", "on": "joint" },
+  { "text": "bone and cut bone one two three four", "move": "flip", "on": "bone" },
+  { "text": "muscle relaxed and flexed one two three", "move": "flip", "on": "muscle" },
+  { "text": "organ blob vessel and arrow one two three", "move": "flip", "on": "blob" },
+  { "text": "kitchenware on the table one two three four", "move": "flip", "on": "table" },
+  { "text": "second man standing one two three four", "move": "whip", "on": "manB" }
+] }

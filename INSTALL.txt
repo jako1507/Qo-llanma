@@ -1,0 +1,23 @@
+ZACK D FILMS STYLE - install
+
+Works inside Claude (the Claude app's own workspace) or in Claude Code on your Mac or Windows PC.
+
+In Claude:
+1. Add zack-d-films-style.zip as a skill in your Claude skills settings.
+2. Start a chat and type:   /zack-d-films-style   (or say "make a Zack D style video")
+
+In Claude Code:
+1. Unzip. You get a folder called  zack-d-films-style
+2. Move that folder into your Claude skills folder:
+     Mac:      ~/.claude/skills/zack-d-films-style
+     Windows:  C:\Users\<you>\.claude\skills\zack-d-films-style
+3. Open Claude Code and type:   /zack-d-films-style
+
+What happens:
+1. You click how to start (Need ideas + script / I have a script / Voiceover ready) and the length.
+2. Claude sends 10 viral Zack D-style ideas ("How Stitches Work", "Could Ancient Armor Stop Bullets?").
+3. You pick one; Claude sends the voiceover script in a box you can copy in one click, with ElevenLabs tips.
+4. You record it in ElevenLabs and upload the audio.
+5. Claude builds the full 1080x1920 video with captions and sends it to you. It never posts anything.
+
+Render time inside Claude: about 13 minutes for a 30-second video. In Claude Code on a recent laptop: 3-5 minutes.

@@ -1,0 +1,24 @@
+{
+  "name": "body-explainer-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/doctor.mjs --setup",
+    "doctor": "node tools/doctor.mjs",
+    "voice": "node tools/py.mjs voice.py",
+    "stills": "node render.mjs --stills=auto --n=8 --s=0.5",
+    "sheet": "node render.mjs --sheet=12 --n=4",
+    "pencheck": "node render.mjs --pencheck",
+    "bench": "node render.mjs --bench",
+    "preview": "node render.mjs --video --quality=preview --out=out/preview.mp4",
+    "final": "node render.mjs --video --quality=final --out=out/final.mp4",
+    "check": "node check.mjs",
+    "split": "node tools/py.mjs tools/split_voice.py",
+    "cloud": "node render.mjs --video --quality=cloud --upscale --jobs=2 --out=out/final.mp4"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.0",
+    "puppeteer": "25.12.0",
+    "three": "0.185.1"
+  }
+}
